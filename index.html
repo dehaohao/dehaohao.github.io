@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dehao Hao — HKUST</title>
+  <meta name="description" content="Dehao Hao, Ph.D. student at HKUST supervised by Prof. Long Quan. Research interests: generative modeling for vision and graphics." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1c1e21;
+      --text-secondary: #525860;
+      --text-muted: #767d87;
+      --accent: #1d4ed8;
+      --accent-hover: #1e3a8a;
+      --border: #e6e8eb;
+      --tag-bg: #f3f5f8;
+      --tag-text: #374151;
+      --venue-bg: #eff4ff;
+      --venue-text: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Header / Profile */
+    .profile {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 36px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .profile-info {
+      flex: 1;
+    }
+
+    .name-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-family: "Newsreader", Georgia, "Times New Roman", serif;
+      font-size: 2.15rem;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    .cn-name {
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .affiliation {
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .bio p {
+      font-size: 0.96rem;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .bio p:last-child {
+      margin-bottom: 0;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 16px;
+      margin-top: 20px;
+      font-size: 0.92rem;
+    }
+
+    .links a {
+      font-weight: 500;
+    }
+
+    .links .sep {
+      color: var(--border);
+      user-select: none;
+    }
+
+    .profile-photo {
+      width: 168px;
+      height: 168px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 18%;
+      padding: 4px;
+      background: var(--bg);
+      border: 2px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    /* Sections */
+    section {
+      padding: 36px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    h2 {
+      font-family: "Newsreader", Georgia, "Times New Roman", serif;
+      font-size: 1.45rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .section-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Publications */
+    .pub-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .pub-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .pub-title {
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .pub-authors {
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .pub-authors .me {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .pub-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      margin-top: 3px;
+      font-size: 0.86rem;
+    }
+
+    .venue {
+      display: inline-block;
+      padding: 1px 8px;
+      border-radius: 4px;
+      background: var(--venue-bg);
+      color: var(--venue-text);
+      font-weight: 500;
+      font-size: 0.82rem;
+    }
+
+    .venue.preprint {
+      background: var(--tag-bg);
+      color: var(--tag-text);
+    }
+
+    .pub-links {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .pub-links a {
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+
+    .pub-links a::before {
+      content: "[";
+      color: var(--text-muted);
+      margin-right: 1px;
+    }
+
+    .pub-links a::after {
+      content: "]";
+      color: var(--text-muted);
+      margin-left: 1px;
+    }
+
+    .pub-tldr {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-top: 2px;
+    }
+
+    /* Education & Experience */
+    .edu-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .edu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .edu-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .org-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .org-logo.dark-badge {
+      background: #14171f;
+      padding: 4px;
+    }
+
+    .edu-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .edu-school {
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .edu-detail {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .edu-date {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Contact / WeChat */
+    .contact-box {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .qr-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .qr-img {
+      width: 124px;
+      height: 124px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      padding: 6px;
+      background: #ffffff;
+      object-fit: contain;
+    }
+
+    .qr-caption {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .contact-text {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 40px 18px 56px;
+      }
+
+      .profile {
+        flex-direction: column-reverse;
+        gap: 20px;
+      }
+
+      .profile-photo {
+        width: 112px;
+        height: 112px;
+      }
+
+      .edu-item {
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .contact-box {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- Profile / Bio -->
+    <header class="profile">
+      <div class="profile-info">
+        <div class="name-row">
+          <h1>Dehao Hao</h1>
+          <span class="cn-name">郝德浩</span>
+        </div>
+        <p class="affiliation">
+          Ph.D. Student · Department of Computer Science and Engineering, HKUST
+        </p>
+
+        <div class="bio">
+          <p>
+            I am a Ph.D. student in Computer Science and Engineering at
+            <a href="https://hkust.edu.hk/" target="_blank" rel="noopener">The Hong Kong University of Science and Technology (HKUST)</a>,
+            supervised by
+            <a href="https://cse.hkust.edu.hk/~quan/" target="_blank" rel="noopener">Prof. Long Quan</a>.
+            Previously, I received my B.S. degree in Electronic Information Science and Technology from
+            <a href="https://www.nju.edu.cn/en/" target="_blank" rel="noopener">Nanjing University</a>
+            in 2024.
+          </p>
+          <p>
+            My research interests lie in <strong>generative modeling for vision &amp; graphics</strong>,
+            with a focus on 3D geometry representations, discrete and continuous generative flows, and scalable 3D asset creation.
+          </p>
+        </div>
+
+        <nav class="links" aria-label="External links">
+          <!-- Replace with your actual Google Scholar profile URL -->
+          <a href="https://scholar.google.com/scholar?q=%22Dehao+Hao%22" target="_blank" rel="noopener">Google Scholar</a>
+          <span class="sep">/</span>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+
+      <img class="profile-photo" src="assets/images/avatar.jpg" alt="Dehao Hao" />
+    </header>
+
+    <!-- Publications -->
+    <section id="publications">
+      <div class="section-header">
+        <h2>Publications</h2>
+        <span class="section-note">* Equal contribution &nbsp;·&nbsp; † Corresponding author</span>
+      </div>
+
+      <ol class="pub-list">
+        <li class="pub-item">
+          <div class="pub-title">
+            Rattan: Growing Meshes with Structured Discrete Flows
+          </div>
+          <div class="pub-authors">
+            <span class="me">Dehao Hao</span>*, Kaiyi Zhang*, Haohan Weng, Junliang Ye, Xiangjun Gao, Zibo Zhao, Zhuo Chen, Chunchao Guo†, Long Quan†
+          </div>
+          <div class="pub-meta">
+            <span class="venue preprint">Preprint, 2026</span>
+            <span class="pub-links">
+              <a href="assets/papers/Rattan.pdf" target="_blank" rel="noopener">PDF</a>
+              <a href="https://arxiv.org/abs/2611.36991" target="_blank" rel="noopener">arXiv</a>
+            </span>
+          </div>
+          <p class="pub-tldr">
+            A unified continuous-time Markov chain framework that grows compact artistic meshes natively via Octree Flow and sparse Edge Flow.
+          </p>
+        </li>
+
+        <li class="pub-item">
+          <div class="pub-title">
+            TOPFlow: Tree-Structured Occupancy Posterior Flow for Mesh Vertex Generation
+          </div>
+          <div class="pub-authors">
+            Kaiyi Zhang*, <span class="me">Dehao Hao</span>*, Haohan Weng, Xianghui Yang, Zhuo Chen, Long Quan†
+          </div>
+          <div class="pub-meta">
+            <span class="venue preprint">Preprint, 2026</span>
+            <span class="pub-links">
+              <a href="https://arxiv.org/abs/2611.37005" target="_blank" rel="noopener">arXiv</a>
+            </span>
+          </div>
+          <p class="pub-tldr">
+            A tree-structured joint occupancy posterior over octree children whose exact mean drives coarse-to-fine flow for low-poly mesh vertex generation.
+          </p>
+        </li>
+
+        <li class="pub-item">
+          <div class="pub-title">
+            MSVS-VAE: Multi-Scale Anchored VecSet for High-Fidelity 3D Reconstruction
+          </div>
+          <div class="pub-authors">
+            <span class="me">Dehao Hao</span>, Kaiyi Zhang, Tanghui Jia, Xiangjun Gao†, Dongyu Yan, Weikai Chen, Zeyu Hu, Lingting Zhu, Yingda Yin, Runze Zhang, Li Yuan, Xin Wang, Long Quan
+          </div>
+          <div class="pub-meta">
+            <span class="venue">ECCV 2026</span>
+            <span class="pub-links">
+              <a href="assets/papers/MSVS-VAE.pdf" target="_blank" rel="noopener">PDF</a>
+              <a href="https://arxiv.org/abs/2607.24436" target="_blank" rel="noopener">arXiv</a>
+            </span>
+          </div>
+          <p class="pub-tldr">
+            A hierarchical set-based 3D VAE using point-shuffle upsampling, local AVS-Conv aggregation, and multi-scale query decoding.
+          </p>
+        </li>
+
+        <li class="pub-item">
+          <div class="pub-title">
+            WGS: Watertight Geometry Standardization for Scalable 3D Generation
+          </div>
+          <div class="pub-authors">
+            <span class="me">Dehao Hao</span>*, Tanghui Jia*, Kaiyi Zhang*†, Weikai Chen, Zeyu Hu, Yingda Yin, Runze Zhang, Lingting Zhu, Li Yuan, Xin Wang, Long Quan
+          </div>
+          <div class="pub-meta">
+            <span class="venue">CVPR 2026 Findings</span>
+            <span class="pub-links">
+              <a href="assets/papers/WGS.pdf" target="_blank" rel="noopener">PDF</a>
+              <a href="https://openaccess.thecvf.com/content/CVPR2026F/papers/Hao_WGS_Watertight_Geometry_Standardization_for_Scalable_3D_Generation_CVPRF_2026_paper.pdf" target="_blank" rel="noopener">CVF</a>
+            </span>
+          </div>
+          <p class="pub-tldr">
+            A GPU-accelerated watertight geometry standardization pipeline that repairs topology and preserves sharp details for scalable 3D generative modeling.
+          </p>
+        </li>
+
+        <li class="pub-item">
+          <div class="pub-title">
+            CanoVerse: 3D Object Scalable Canonicalization and Dataset for Generation and Pose
+          </div>
+          <div class="pub-authors">
+            Li Jin*, Yuchen Yang*, Weikai Chen†, Yujie Wang†, <span class="me">Dehao Hao</span>, Tanghui Jia, Yingda Yin, Zeyu Hu, Runze Zhang, Keyang Luo, Li Yuan, Long Quan, Xin Wang, Xueying Qin†
+          </div>
+          <div class="pub-meta">
+            <span class="venue">ECCV 2026</span>
+            <span class="pub-links">
+              <a href="https://arxiv.org/abs/2603.07144" target="_blank" rel="noopener">arXiv</a>
+              <a href="https://github.com/123321456-gif/Canoverse" target="_blank" rel="noopener">Project</a>
+            </span>
+          </div>
+          <p class="pub-tldr">
+            A scalable 3D object canonicalization framework and a 320K-object canonical dataset across 1,156 categories.
+          </p>
+        </li>
+
+        <li class="pub-item">
+          <div class="pub-title">
+            UltraShape 1.0: High-Fidelity 3D Shape Generation via Scalable Geometric Refinement
+          </div>
+          <div class="pub-authors">
+            Tanghui Jia*, Dongyu Yan*, <span class="me">Dehao Hao</span>*, Yang Li, Kaiyi Zhang, Xianyi He, Lanjiong Li, Yuhan Wang, Jinnan Chen, Lutao Jiang, Qishen Yin, Long Quan, Ying-Cong Chen, Li Yuan
+          </div>
+          <div class="pub-meta">
+            <span class="venue preprint">Technical Report / arXiv, 2025</span>
+            <span class="pub-links">
+              <a href="assets/papers/UltraShape.pdf" target="_blank" rel="noopener">PDF</a>
+              <a href="https://arxiv.org/abs/2512.21185" target="_blank" rel="noopener">arXiv</a>
+              <a href="https://pku-yuangroup.github.io/UltraShape-1.0/" target="_blank" rel="noopener">Project</a>
+              <a href="https://github.com/PKU-YuanGroup/UltraShape-1.0" target="_blank" rel="noopener">Code</a>
+            </span>
+          </div>
+          <p class="pub-tldr">
+            A two-stage 3D diffusion framework pairing coarse global synthesis with RoPE-anchored voxel-based geometric refinement.
+          </p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+      <div class="section-header">
+        <h2>Experience</h2>
+      </div>
+
+      <ul class="edu-list">
+        <li class="edu-item">
+          <div class="edu-left">
+            <img class="org-logo" src="assets/logos/hunyuan.svg" alt="Tencent Hunyuan logo" />
+            <div class="edu-main">
+              <span class="edu-school">Tencent Hunyuan3D</span>
+              <span class="edu-detail">Research Intern</span>
+            </div>
+          </div>
+          <span class="edu-date">May 2026 – Present</span>
+        </li>
+        <li class="edu-item">
+          <div class="edu-left">
+            <img class="org-logo dark-badge" src="assets/logos/lightspeed.png" alt="Lightspeed Studios logo" />
+            <div class="edu-main">
+              <span class="edu-school">Lightspeed Studios</span>
+              <span class="edu-detail">Research Intern</span>
+            </div>
+          </div>
+          <span class="edu-date">May 2025 – May 2026</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+      <div class="section-header">
+        <h2>Education</h2>
+      </div>
+
+      <ul class="edu-list">
+        <li class="edu-item">
+          <div class="edu-main">
+            <span class="edu-school">The Hong Kong University of Science and Technology (HKUST)</span>
+            <span class="edu-detail">Ph.D. Student in Computer Science and Engineering · Advisor: <a href="https://cse.hkust.edu.hk/~quan/" target="_blank" rel="noopener">Prof. Long Quan</a></span>
+          </div>
+          <span class="edu-date">2024 – Present</span>
+        </li>
+        <li class="edu-item">
+          <div class="edu-main">
+            <span class="edu-school">Nanjing University (NJU)</span>
+            <span class="edu-detail">B.S. in Electronic Information Science and Technology · Advisors: <a href="http://zhuhao.cc/" target="_blank" rel="noopener">Prof. Hao Zhu</a>, <a href="https://yoyo000.github.io/" target="_blank" rel="noopener">Prof. Yao Yao</a></span>
+          </div>
+          <span class="edu-date">2020 – 2024</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="section-header">
+        <h2>Contact</h2>
+      </div>
+
+      <div class="contact-box">
+        <div class="qr-card">
+          <img class="qr-img" src="assets/images/wechat-qr.jpg" alt="WeChat QR Code" />
+          <span class="qr-caption">WeChat</span>
+        </div>
+        <div class="contact-text">
+          <p>
+            Feel free to reach out via WeChat or email for research discussions, collaborations, or just to chat.
+          </p>
+          <p style="margin-top: 8px;">
+            <strong>Email:</strong>
+            <a href="mailto:dhaoab@connect.ust.hk">dhaoab@connect.ust.hk</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Dehao Hao</span>
+      <span>Last updated Nov 2026</span>
+    </footer>
+  </main>
+</body>
+</html>
